@@ -4,7 +4,23 @@ from dotenv import load_dotenv, find_dotenv
 from google.protobuf.json_format import MessageToDict
 import os
 from fastapi import FastAPI
-import json
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI()
+
+# allow only your dev origin
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 load_dotenv(find_dotenv())

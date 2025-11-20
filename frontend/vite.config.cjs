@@ -6,9 +6,13 @@ module.exports = {
   server: {
     port: 5173,
     strictPort: true,
-    fs: {
-      // allow serving files from the frontend folder (parent of src)
-      allow: [path.resolve(__dirname)]
+    fs: { allow: [path.resolve(__dirname)] },
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api/, '')
+      }
     }
   },
   plugins: [
