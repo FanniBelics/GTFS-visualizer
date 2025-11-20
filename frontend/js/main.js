@@ -4,7 +4,10 @@ import Leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet-arrowheads';
 import { Entity } from './entity';
+import { createBusMarkers } from './vehicle_markers';
+import './vehicle_type_map'
 import useSWR from "swr";
+import { vehicleTypeMap } from './vehicle_type_map';
 
 
 console.log('React application is starting...');
@@ -64,11 +67,21 @@ async function updateMarkers(markersRef, map, entities = []) {
     if (existing) {
       existing.setLatLng([lat, lon]);
     } else {
+      var vehicleType = vehicleTypeMap[entity.vehicle?.trip?.routeId] || 'default';
+      if(vehicleType === 3) {
+        const marker = createBusMarkers(entity, map, markersRef); 
+
+        markersRef.current.set(entity.id, marker);
+      }
+      else{
       const marker = Leaflet.marker([lat, lon],
-        {title: `${entity.vehicle?.vehicle?.label ?? 'Vehicle'}`},
+        {title: `${vehicleType ?? 'Vehicle'}`},
         {riseOnHover: true}
-      ).addTo(map);
+      )
+      .bindPopup(`Vehicle ID: ${entity.vehicle?.vehicle?.id ?? 'N/A'}<br/>`)
+      .addTo(map);
       markersRef.current.set(id, marker);
+    }
     }
   });
 
