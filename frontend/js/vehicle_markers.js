@@ -1,14 +1,49 @@
 import Leaflet from 'leaflet';
 import React, { useEffect, useRef } from 'react';
 
-export function createBusMarkers(entityData, map) {
+export function createMarkers(entityData, map, vehicleType) {
   const lat = entityData.vehicle.position.latitude;
   const lon = entityData.vehicle.position.longitude;
 
   if (lat == null || lon == null) return null;
 
-  const iconUrl = new URL('../assets/bus.png', import.meta.url).href;
-  const busIcon = Leaflet.icon({
+  let iconUrl;
+  let vehicleName = 'default';
+  switch (vehicleType) {
+    case 0:
+      iconUrl = new URL('../assets/tram.png', import.meta.url).href;
+      vehicleName = 'tram';
+      break;
+    case 1:
+      iconUrl = new URL('../assets/subway.png', import.meta.url).href;
+      vehicleName = 'subway';
+      break;
+    case 2:
+      iconUrl = new URL('../assets/train.png', import.meta.url).href;
+      vehicleName = 'train';
+      break;
+    case 3:
+      iconUrl = new URL('../assets/bus.png', import.meta.url).href;
+      vehicleName = 'bus';
+      break;
+    case 11:
+      iconUrl = new URL('../assets/trolley.png', import.meta.url).href;
+      vehicleName = 'trolley';
+      break;
+    case 109:
+      iconUrl = new URL('../assets/suburban.png', import.meta.url).href;
+      vehicleName = 'suburban';
+      break;
+    default:
+      iconUrl = new URL('../assets/default.png', import.meta.url).href;
+      break;
+  }
+  if(vehicleType != 0 && vehicleType !=3 && vehicleType !=11 && vehicleType !=109
+    && vehicleType !=2 && vehicleType !=1
+  ){
+    console.log("Unknown vehicle type:", vehicleType, entityData.vehicle?.trip?.routeId);
+  }
+  const vehicleIcon = Leaflet.icon({
     iconUrl,
     iconSize: [35, 35],
     iconAnchor: [12, 12],
@@ -17,22 +52,26 @@ export function createBusMarkers(entityData, map) {
   const marker = Leaflet.marker([lat, lon], {
     title: `${entityData.vehicle.vehicle.label ?? 'Unknown'}`,
     riseOnHover: true,
-    icon: busIcon
+    icon: vehicleIcon
   })
-  .bindPopup(createBusPopup(entityData))
+  .bindPopup(createPopup(entityData, vehicleName), {
+    className: `${vehicleName}-popup-wrapper`,
+    closeButton: false,
+    autoClose: true,
+    closeOnClick: false})
   .addTo(map);
 
   return marker;
 }
 
-function createBusPopup(entityData) {
+function createPopup(entityData, vehicleName) {
   const v = entityData.vehicle || {};
   const pos = v.position || {};
   const trip = v.trip || {};
   const vehicle = v.vehicle || {};
 
   const container = document.createElement('div');
-  container.className = 'bus-popup';
+  container.className = `${vehicleName}-popup`;
 
   const header = document.createElement('div');
   header.className = 'bp-header';

@@ -3,11 +3,12 @@ import { createRoot } from 'react-dom/client';
 import Leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet-arrowheads';
-import { Entity } from './entity';
-import { createBusMarkers } from './vehicle_markers';
+import { createMarkers } from './vehicle_markers';
 import './vehicle_type_map'
 import useSWR from "swr";
 import { vehicleTypeMap } from './vehicle_type_map';
+import '../css/style.css';               
+import 'leaflet/dist/leaflet.css'; 
 
 
 console.log('React application is starting...');
@@ -38,7 +39,6 @@ function MapComponent() {
     };
   }, []);
 
-  // update markers whenever new data arrives
   useEffect(() => {
     if (!data) return;
     const map = mapRef.current;
@@ -67,21 +67,9 @@ async function updateMarkers(markersRef, map, entities = []) {
     if (existing) {
       existing.setLatLng([lat, lon]);
     } else {
-      var vehicleType = vehicleTypeMap[entity.vehicle?.trip?.routeId] || 'default';
-      if(vehicleType === 3) {
-        const marker = createBusMarkers(entity, map, markersRef); 
-
-        markersRef.current.set(entity.id, marker);
-      }
-      else{
-      const marker = Leaflet.marker([lat, lon],
-        {title: `${vehicleType ?? 'Vehicle'}`},
-        {riseOnHover: true}
-      )
-      .bindPopup(`Vehicle ID: ${entity.vehicle?.vehicle?.id ?? 'N/A'}<br/>`)
-      .addTo(map);
+      var vehicleType = vehicleTypeMap[entity.vehicle?.trip?.routeId] ?? 'default';
+      let marker = createMarkers(entity, map, vehicleType);
       markersRef.current.set(id, marker);
-    }
     }
   });
 
