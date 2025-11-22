@@ -1,5 +1,6 @@
 import Leaflet from 'leaflet';
-import React, { useEffect, useRef } from 'react';
+
+const showBus = document.getElementById('bus-filter')?.checked;
 
 export function createMarkers(entityData, map, vehicleType) {
   const lat = entityData.vehicle.position.latitude;
@@ -43,6 +44,12 @@ export function createMarkers(entityData, map, vehicleType) {
   ){
     console.log("Unknown vehicle type:", vehicleType, entityData.vehicle?.trip?.routeId);
   }
+
+  if(!showBus && vehicleType === 3){
+    console.log("Bus hidden");
+    return null;
+  }
+
   const vehicleIcon = Leaflet.icon({
     iconUrl,
     iconSize: [35, 35],
@@ -52,7 +59,8 @@ export function createMarkers(entityData, map, vehicleType) {
   const marker = Leaflet.marker([lat, lon], {
     title: `${entityData.vehicle.vehicle.label ?? 'Unknown'}`,
     riseOnHover: true,
-    icon: vehicleIcon
+    icon: vehicleIcon,
+    vehicleType: vehicleType
   })
   .bindPopup(createPopup(entityData, vehicleName), {
     className: `${vehicleName}-popup-wrapper`,

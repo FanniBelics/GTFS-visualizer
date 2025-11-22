@@ -1,0 +1,44 @@
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    margin: 0.1vw;
+}
+
+#map-holder {
+    width: 70vw;
+    display: inline-block;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+
+#map-content {
+    width: 20vw;
+    margin: 0 1vw;
+    display: inline-block;
+    vertical-align: top;
+    box-sizing: border-box;
+
+}
+#map-content .form-row {
+    display: flexbox;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    box-sizing: border-box;
+}
+
+
+.bus-popup { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+.bus-popup .bp-header { background:#0b5ed7; color:#fff; padding:6px 8px; font-weight:700; }
+.tram-popup .bp-header { background:#ff6b6b; color:#fff; }
+.subway-popup .bp-header { background:#6f42c1; color:#fff; }
+.trolley-popup .bp-header { background:#20c997; color:#fff; }
+.suburban-popup .bp-header { background:#fd7e14; color:#fff; }
+
+/* style the popup wrapper (border / margin) per type */
+.bus-popup-wrapper .leaflet-popup-content-wrapper { border-left:4px solid #0b5ed7; }
+.tram-popup-wrapper .leaflet-popup-content-wrapper { border-left:4px solid #ff6b6b; }
+.subway-popup-wrapper .leaflet-popup-content-wrapper { border-left:4px solid #6f42c1; }
+
+/* tweak popup inner spacing */
+.leaflet-popup-content .bp-row { padding:6px 8px; border-bottom:1px solid rgba(0,0,0,0.06); }
+.bp-label { font-weight:600; color:#444; margin-right:6px; }

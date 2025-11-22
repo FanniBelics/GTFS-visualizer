@@ -7,11 +7,68 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
 </head>
-<body id = "body">
+<body>
+  <header>
+    <h1>GTFS Visualizer</h1>
+    <h2>Real-time vehicle tracking of Budapest</h2>
+  </header>
   <div id="map-holder">
   </div>
+  <div id="map-content">
+  <h3>Filter Vehicles</h3>
+  <form id="vehicle-filter-form">
+      <div class="form-row">
+        <label for="bus-filter">Bus:</label>
+        <input type="checkbox" id="bus-filter" name="bus-filter" value="3" checked>
+      </div>
+      <div class="form-row">
+        <label for="tram-filter">Tram:</label>
+        <input type="checkbox" id="tram-filter" name="tram-filter" value="0" checked>
+      </div>
+      <div class="form-row">
+        <label for="metro-filter">Metro:</label>
+        <input type="checkbox" id="metro-filter" name="metro-filter" value="1" checked>
+      </div>
+      <div class="form-row">
+        <label for="train-filter">Train:</label>
+        <input type="checkbox" id="train-filter" name="train-filter" value="2" checked>
+      </div>
+      <div class="form-row">
+        <label for="trolley-filter">Trolleybus:</label>
+        <input type="checkbox" id="trolley-filter" name="trolley-filter" value="11" checked>
+      </div>
+      <div class="form-row">
+        <label for="suburban-filter">Suburban Railway:</label>
+        <input type="checkbox" id="suburban-filter" name="suburban-filter" value="109" checked>
+      </div>
+      <div class="form-row">
+        <label for="unknown-filter">Unknown:</label>
+        <input type="checkbox" id="unknown-filter" name="unknown-filter" value="default" checked>
+      </div>
+    </form>
+</div>
+<script>
+    window.filters = {
+      bus: document.getElementById('bus-filter')?.checked ?? true,
+      tram: document.getElementById('tram-filter')?.checked ?? true,
+      metro: document.getElementById('metro-filter')?.checked ?? true,
+      train: document.getElementById('train-filter')?.checked ?? true,
+      trolley: document.getElementById('trolley-filter')?.checked ?? true,
+      suburban: document.getElementById('suburban-filter')?.checked ?? true,
+      unknown: document.getElementById('unknown-filter')?.checked ?? true
+    };
 
-  <!-- correct relative path and space between attributes -->
+    function emitFiltersChanged() {
+      window.dispatchEvent(new CustomEvent('filtersChanged', { detail: window.filters }));
+    }
+
+    document.querySelectorAll('#vehicle-filter-form input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        window.filters[e.target.value] = e.target.checked;
+        emitFiltersChanged();
+      });
+    });
+  </script>
   <script type="module" src="..\js\main.js"></script>
 </body>
 </html>
